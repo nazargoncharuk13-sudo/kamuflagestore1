@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Військовий Магазин "КАМУФЛЯЖ"</title>
+<!-- Підключення сучасних шрифтів -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-color: #a3b18a; /* Оливковий */
+  --accent-color: #ff6b00;  /* Тактичний помаранчевий */
+  --bg-dark: #0f110c;      /* Глибокий чорний */
+  --card-bg: #1a1d17;      /* Колір карток */
+  --text-light: #e0e0e0;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: rgba(15, 17, 12, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #343a40;
+}
+
+header h1 {
+  font-family: 'Oswald', sans-serif;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+              url('https://images.unsplash.com/photo-1582274599397-5f1a8d1a8f6e?auto=format&fit=crop&q=80') center/cover no-repeat;
+  height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 48px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--primary-color);
+  max-width: 600px;
+}
+
+/* Popular Section */
+.popular-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.popular-section h2 {
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 32px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.popular-section h2::before, .popular-section h2::after {
+  content: "";
+  height: 2px;
+  width: 50px;
+  background: var(--accent-color);
+}
+
+/* Catalog Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #2d3229;
+  transition: var(--transition);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  min-height: 54px;
+}
+
+.price {
+  font-size: 22px;
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 15px;
+  font-family: 'Oswald', sans-serif;
+}
+
+/* Buttons */
+.btn-buy {
+  width: 100%;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.btn-buy:hover {
+  background: #e65a00;
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+}
+
+/* Categories Accordion */
+.category {
+  margin-bottom: 15px;
+  background: #1a1d17;
+  border-radius: 12px;
+  border: 1px solid #343a40;
+}
+
+.category-header {
+  padding: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Oswald', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-header::after {
+  content: '+';
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+.category-products {
+  display: none;
+  padding: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  border-top: 1px solid #343a40;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--primary-color);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+
+.modal-content h3 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* Footer */
+footer {
+  background: #000;
+  padding: 40px;
+  text-align: center;
+  margin-top: 60px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .hero h2 { font-size: 32px; }
+  .popular-products { grid-template-columns: 1fr; }
+}
+
+.btn-buy {
+  background: var(--accent-color);
+  border: none;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 400px;
+  height: 100%;
+  background: var(--card-bg);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.cart-item {
+  border-bottom: 1px solid #444;
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-item button {
+  background: red;
+  border: none;
+  color: white;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-size: 20px;
+  margin-top: 20px;
+  color: var(--primary-color);
+}
+
+.checkout-form input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  background: #111;
+  border: 1px solid #444;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<header style="display: flex; justify-content: space-around; align-items: center;">
+  <h1>КАМУФЛЯЖ</h1>
+  <button onclick="openCart()" style="background: var(--accent-color); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Oswald', sans-serif;">
+    🛒 Кошик (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero">
+  <h2>Екіпірування для переможців</h2>
+  <p>Професійне спорядження, випробуване в найскладніших умовах. Надійність, якість, стиль.</p>
+</section>
+
+<div class="popular-section">
+  <h2>🔥 ПОПУЛЯРНІ ТОВАРИ</h2>
+  <div class="catalog-grid">
+    <!-- Товар 1 -->
+    <div class="product-card">
+      <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak.jpg?w=600" alt="Рюкзак">
+      <div class="product-info">
+        <div class="product-title">Тактичний рюкзак Tactic 25L</div>
+        <div class="price">850 грн</div>
+        <button class="btn-buy" onclick="addToCart('Тактичний рюкзак Tactic 25L', 850)">В кошик</button>
+      </div>
+    </div>
+    <!-- Товар 2 -->
+    <div class="product-card">
+      <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kros.jpg?w=600" alt="Взуття">
+      <div class="product-info">
+        <div class="product-title">M-Tac Summer Pro (Олива)</div>
+        <div class="price">1750 грн</div>
+        <button class="btn-buy" onclick="openModal()">Замовити</button>
+      </div>
+    </div>
+    <!-- Товар 3 -->
+    <div class="product-card">
+      <img src="https://6998833e3b28d3b181f78005.imgix.net/store/bot.jpg?w=600" alt="Черевики">
+      <div class="product-info">
+        <div class="product-title">Черевики M-Tac Caiman</div>
+        <div class="price">4200 грн</div>
+        <button class="btn-buy" onclick="openModal()">Замовити</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 60px;">📦 КАТАЛОГ КАТЕГОРІЙ</h2>
+  
+    <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">
+      Рюкзаки
+    </div>
+    <div class="category-products">
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak.jpg?w=630&h=630&fit=crop" alt="Тактичний рюкзак">
+        <div class="product-info">
+          <div class="product-title">Тактичний рюкзак моделі Tactic 1000D 25L.<p>Є мультикам, кайот, олива, чорний</div>
+          <div class="price">850 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak2.jpg?w=628&h=628" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Штурмовий рюкзак M-Tac Large Assault Pack 45-50L. <p>Є мультикам, кайот, олива, чорний.</div>
+          <div class="price">1400 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/bayl.jpg?w=1280&h=1280" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Армійський баул  Dozen Military Transport Bag <p>Є піксель, олива, кайот, чорний, мультикам</div>
+          <div class="price"><p>80л-1500 грн
+		                      <p>100л-1600 грн
+							  <p> 120л-1750 грн </div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	  <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak2.jpg?w=628&h=628" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Штурмовий рюкзак M-Tac Large Assault Pack 45-50L. <p>Є мультикам, кайот, олива, чорний.</div>
+          <div class="price">1400 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">ТАКТИЧНЕ ВЗУТТЯ</div>
+    <div class="category-products">
+           <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kros.jpg?w=420&h=420" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичне взуття моделі M-Tac Summer Pro<p>Розміри від 36-47</p> <p>Є олива , кайот, дарк олива, чорні</div>
+          <div class="price">1750 грн</div>
+        <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kros3.jpg?w=456&h=456" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичне взуття моделі M-Tac Summer Light <p>Розміри від 36-47</p><p>Є олива кайот чорні дарк олива </div>
+          <div class="price">1600 грн</div>
+        <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	        <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kros2.jpg?w=456&h=456&fm=png" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичні кросівки моделі M-Tac Iva <p>Розміри від 36-47</p><p>Є олива кайот чорні </div>
+          <div class="price">2700 грн</div>
+       <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	        <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kross.jpg?w=420&h=420" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичні кросівки M-Tac Summer <p>Розміри від 36-47</p><p>Є олива, чорні, кайот, дарк олива </div>
+          <div class="price">1950 грн</div>
+         <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	        <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/bot.jpg?w=1000&h=1000" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичні черевики моделі M-Tac Caiman (Демісезон) <p>Розміри від 40-46</p><p>Є олива</div>
+          <div class="price">4200 грн</div>
+         <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	        <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/kross.jpg?w=420&h=420" alt="Тактичне взуття">
+        <div class="product-info">
+          <div class="product-title">Тактичні літні напівчеревики моделі M-Tac Iva <p>Розміри від 36-47</p><p>Є олива,кайот, чорні </div>
+          <div class="price">3300 грн</div>
+       <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">
+      Одяг
+    </div>
+    <div class="category-products">
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/shtanu.jpg?w=1280&h=1280&fm=png" alt="Тактичний рюкзак">
+        <div class="product-info">
+          <div class="product-title">Тактичні штани бренду M-Tac моделі Army Gen.II. <p>Є мультикам</div>
+          <div class="price">2800 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/vitrovka1.jpg?w=300&h=300" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Тактична куртка Caiman <p>Є олива кайот</div>
+          <div class="price">1300 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/vitrovka.jpg?w=1280&h=1280" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Куртка-вітровка ECWCS Gen III Level 4<p>Є мультикам</div>
+          <div class="price"><p>1500 грн
+		                       </div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	  <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ubaks.jpg?w=944&h=944" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Тактична сорочка (убакс) виробництва ReFire Gear<p> Є кайот мультикам</div>
+          <div class="price">1150 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      <div class="category">
+    <div class="category-header" onclick="toggleCategory(this)">
+      Тактичне спорядження
+    </div>
+    <div class="category-products">
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak.jpg?w=630&h=630&fit=crop" alt="Тактичний рюкзак">
+        <div class="product-info">
+          <div class="product-title">Тактичний рюкзак моделі Tactic 1000D 25L.<p>Є мультикам, кайот, олива, чорний</div>
+          <div class="price">850 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak2.jpg?w=628&h=628" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Штурмовий рюкзак M-Tac Large Assault Pack 45-50L. <p>Є мультикам, кайот, олива, чорний.</div>
+          <div class="price">1400 грн</div>
+          <<button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/bayl.jpg?w=1280&h=1280" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Армійський баул  Dozen Military Transport Bag <p>Є піксель, олива, кайот, чорний, мультикам</div>
+          <div class="price"><p>80л-1500 грн
+		                      <p>100л-1600 грн
+							  <p> 120л-1750 грн </div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+	  <div class="product-card">
+        <img src="https://6998833e3b28d3b181f78005.imgix.net/store/ruzak2.jpg?w=628&h=628" alt="MOLLE підсумок">
+        <div class="product-info">
+          <div class="product-title">Штурмовий рюкзак M-Tac Large Assault Pack 45-50L. <p>Є мультикам, кайот, олива, чорний.</div>
+          <div class="price">1400 грн</div>
+          <button class="btn-buy" onclick="openModal()">Замовити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальне вікно -->
+<div id="myModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-modal" onclick="document.getElementById('myModal').style.display='none'">&times;</span>
+    <h3>ОФОРМИТИ ЗАМОВЛЕННЯ</h3>
+    <p style="font-size: 1.2rem; margin: 20px 0;">Зв'яжіться з менеджером:</p>
+    <div style="background: #2d3229; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+        <p>📞 +380-97-031-87-18</p>
+        <p>📞 +380-97-031-87-19</p>
+    </div>
+    <p>📧 kamuflageshop1@gmail.com</p>
+    <button class="btn-buy" style="margin-top: 20px;" onclick="document.getElementById('myModal').style.display='none'">Зрозуміло</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Військовий Магазин "КАМУФЛЯЖ" — Твій надійний тил.</p>
+</footer>
+
+<script>
+function toggleCategory(element) {
+  const content = element.nextElementSibling;
+  const isOpen = content.style.display === "grid";
+  
+  // Закриваємо всі
+  document.querySelectorAll(".category-products").forEach(item => {
+    item.style.display = "none";
+    item.previousElementSibling.style.color = "white";
+  });
+
+  // Відкриваємо натиснуту
+  if (!isOpen) {
+    content.style.display = "grid";
+    element.style.color = "var(--primary-color)";
+  }
+}
+
+function openModal() {
+  document.getElementById("myModal").style.display = "flex";
+}
+
+function closeModal(e) {
+  if(e.target.id === "myModal") {
+    document.getElementById("myModal").style.display = "none";
+  }
+}
+</script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price){
+  const item = cart.find(i => i.name === name);
+  if(item){
+    item.quantity++;
+  } else {
+    cart.push({name, price, quantity:1});
+  }
+  updateCart();
+  saveCart();
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  updateCart();
+  saveCart();
+}
+
+function updateCart(){
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cart-count");
+  const cartTotal = document.getElementById("cartTotal");
+
+  cartItems.innerHTML="";
+  let total=0;
+  let count=0;
+
+  cart.forEach((item,index)=>{
+    total+=item.price*item.quantity;
+    count+=item.quantity;
+
+    cartItems.innerHTML+=`
+      <div class="cart-item">
+        <div>${item.name}<br>${item.quantity} x ${item.price} грн</div>
+        <button onclick="removeFromCart(${index})">X</button>
+      </div>
+    `;
+  });
+
+  cartCount.textContent=count;
+  cartTotal.textContent=total;
+}
+
+function openCart(){
+  document.getElementById("cartModal").style.display="block";
+}
+
+function closeCart(){
+  document.getElementById("cartModal").style.display="none";
+}
+
+function checkout(){
+  const name=document.getElementById("customerName").value;
+  const phone=document.getElementById("customerPhone").value;
+
+  if(!name || !phone){
+    alert("Заповніть всі поля!");
+    return;
+  }
+
+  alert("Замовлення оформлено!");
+  cart=[];
+  saveCart();
+  updateCart();
+  closeCart();
+}
+
+updateCart();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("W8ckXcocX10FkHoV7");
+})();
+
+function checkout(){
+  const name = document.getElementById("customerName").value;
+  const phone = document.getElementById("customerPhone").value;
+
+  if(!name || !phone){
+    alert("Заповніть всі поля!");
+    return;
+  }
+
+  let orderDetails = "";
+  let total = 0;
+
+  cart.forEach(item=>{
+    orderDetails += `${item.name} (${item.quantity} шт) - ${item.price * item.quantity} грн\n`;
+    total += item.price * item.quantity;
+  });
+
+  const templateParams = {
+    customer_name: name,
+    customer_phone: phone,
+    order_details: orderDetails,
+    order_total: total
+  };
+
+  emailjs.send("service_yos14fc", "template_47eii03", templateParams)
+  .then(function(response) {
+     alert("Замовлення відправлено на пошту!");
+     cart = [];
+     saveCart();
+     updateCart();
+     closeCart();
+  },
+}
+</script>
+<div id="cartModal" class="cart-modal">
+  <h2>Ваш кошик</h2>
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    Сума: <span id="cartTotal">0</span> грн
+  </div>
+
+  <h3>Оформлення</h3>
+  <div class="checkout-form">
+    <input type="text" id="customerName" placeholder="Ім'я">
+    <input type="tel" id="customerPhone" placeholder="Телефон">
+    <button class="btn-buy" onclick="checkout()">Оформити</button>
+  </div>
+
+  <button class="btn-buy" style="margin-top:10px;" onclick="closeCart()">Закрити</button>
+</div>
+
+</body>
+</html>
